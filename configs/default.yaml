@@ -1,0 +1,27 @@
+seed: 42
+data_dir: data/raw
+manifest: manifests/split.csv
+image_size: 224
+batch_size: 4
+num_workers: 0
+epochs: 50
+patience: 9
+min_delta: 0.0001
+learning_rate: 0.0001
+weight_decay: 0.0001
+label_smoothing: 0.05
+pretrained: true
+freeze_backbone_epochs: 0
+amp: true
+device: auto  # CUDA if available, otherwise CPU; set directml for AMD Windows
+optimizer: adamw
+scheduler: cosine
+models:
+  vit: vit_base_patch16_224.augreg_in21k_ft_in1k
+  deit: deit_small_patch16_224.fb_in1k
+  swin: swin_tiny_patch4_window7_224.ms_in1k
+  maxvit: maxvit_tiny_tf_224.in1k
+  mobilevit: mobilevit_s.cvnets_in1k
+  efficientformer: efficientformer_l1.snap_dist_in1k
+  caformer: caformer_s18.sail_in1k
+  convnext: convnext_tiny.fb_in1k

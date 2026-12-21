@@ -1,0 +1,27 @@
+
+seed: 42
+
+data_dir: data/raw
+manifest: manifests/split.csv
+
+image_size: 288
+batch_size: 4
+num_workers: 0
+
+epochs: 50
+patience: 8
+min_delta: 0.0001
+
+learning_rate: 0.00005
+weight_decay: 0.0005
+label_smoothing: 0.05
+
+pretrained: true
+amp: false
+device: directml
+
+optimizer: adamw
+scheduler: cosine
+
+models:
+  convnext: convnext_tiny.fb_in1k

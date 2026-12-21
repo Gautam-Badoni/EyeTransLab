@@ -1,0 +1,2 @@
+# Optional independent baseline; use only after reviewing its own terms.
+ultralytics

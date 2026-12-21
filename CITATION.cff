@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+title: "EyeTransLab: Multi-Architecture Eye Image Classification Research Framework"
+type: software
+authors:
+  - given-names: Gautam
+    family-names: Badoni
+repository-code: "https://github.com/Gautam-Badoni/EyeTransLab"
+license: MIT
+keywords:
+  - eye-image-classification
+  - medical-imaging
+  - vision-transformers
+  - convnext
+  - cbam
+  - explainable-ai
+  - pytorch

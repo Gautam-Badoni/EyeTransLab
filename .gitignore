@@ -1,0 +1,36 @@
+# Python and tools
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.env
+.env.*
+!.env.example
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
+# Local data and generated experiment artifacts
+/data/
+/manifests/
+/checkpoints/
+/outputs/
+/results/
+/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.log
+kaggle.json
+*.pem
+*.key
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
