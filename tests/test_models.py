@@ -6,15 +6,6 @@ HAS_TORCH = all(importlib.util.find_spec(p) is not None for p in ("torch", "torc
 
 @unittest.skipUnless(HAS_TORCH, "Requires PyTorch, torchvision and timm")
 class ModelSmokeTests(unittest.TestCase):
-    def test_cbam_shape_and_gradients(self):
-        import torch
-        from src.models_cbam import CBAM
-        x = torch.randn(2, 16, 8, 8, requires_grad=True)
-        y = CBAM(16)(x)
-        self.assertEqual(tuple(y.shape), tuple(x.shape))
-        y.mean().backward()
-        self.assertTrue(bool(torch.isfinite(x.grad).all()))
-
     def test_timm_builder_offline_forward(self):
         import torch
         from src.models import build_model

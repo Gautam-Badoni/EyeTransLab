@@ -61,12 +61,12 @@ class DataPipelineTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 prepare(manifest, out)
 
-    def test_summary_normalizes_cbam_schema(self):
+    def test_summary_normalizes_alternate_schema(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name, data in [
                 ("mobilevit", {"model": "mobilevit", "test_accuracy": .95, "macro_f1": .94, "macro_roc_auc": .98}),
-                ("convnext_cbam_exp4", {"accuracy": .93, "macro_f1": .92, "macro_roc_auc_ovr": .97})
+                ("baseline", {"accuracy": .93, "macro_f1": .92, "macro_roc_auc_ovr": .97})
             ]:
                 d = root / name
                 d.mkdir()

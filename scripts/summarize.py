@@ -1,4 +1,4 @@
-"""Summarize saved aggregate metrics, including the CBAM metric schema."""
+"""Summarize saved aggregate metrics."""
 from pathlib import Path
 import json
 import pandas as pd
@@ -11,7 +11,7 @@ def collect_metrics(root="outputs"):
             x = json.load(h)
         rows.append({
             "run": f.parent.name,
-            "model": x.get("model", "convnext_cbam" if "cbam" in f.parent.name.lower() else f.parent.name),
+            "model": x.get("model", f.parent.name),
             "architecture": x.get("architecture"),
             "test_accuracy": x.get("test_accuracy", x.get("accuracy")),
             "macro_precision": x.get("macro_precision"),

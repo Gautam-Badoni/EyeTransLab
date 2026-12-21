@@ -12,6 +12,5 @@ keywords:
   - medical-imaging
   - vision-transformers
   - convnext
-  - cbam
   - explainable-ai
   - pytorch

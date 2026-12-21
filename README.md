@@ -6,14 +6,14 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-Research-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-EyeTransLab is a research framework for comparing vision transformers, convolutional architectures and attention-enhanced models on four-class eye image classification. It provides shared data splits, configurable training, validation-based checkpoint selection, final held-out evaluation, and Grad-CAM visualization.
+EyeTransLab is a research framework for comparing vision transformers and convolutional architectures on four-class eye image classification. It provides shared data splits, configurable training, validation-based checkpoint selection, final held-out evaluation, and Grad-CAM visualization.
 
 **Research use only.** This software is not a medical device, diagnostic service or clinically validated model. Historical scores are internal experiment results, not proof of clinical performance.
 
 ## Highlights
 
 - Eight configurable pretrained architectures using PyTorch and timm.
-- ConvNeXt-Tiny with channel and spatial attention (CBAM); optional YOLO26 classification baseline.
+- Optional YOLO26 classification baseline.
 - Deterministic image-level splits with exact-file deduplication, conflict detection and per-class checks.
 - Training-only augmentation, label smoothing, AdamW, cosine learning-rate scheduling and early stopping.
 - Accuracy, macro-F1, per-class metrics, confusion matrices and multiclass ROC-AUC; Grad-CAM for ConvNeXt.
@@ -27,9 +27,7 @@ The following are **historical aggregate metrics** imported from the supplied ru
 |---|---:|---:|---:|
 | MobileViT-S | **95.26%** | **0.9520** | 0.9881 |
 | ConvNeXt-Tiny (run: convnext / convnext2) | 93.84% | 0.9371 | 0.9832 |
-| ConvNeXt-Tiny + CBAM (Exp. 4) | 93.68% | 0.9359 | 0.9856 |
 | ConvNeXt-Tiny (ConvNeXt-Tiny_Results) | 93.52% | 0.9343 | 0.9908 |
-| ConvNeXt-Tiny (Exp. 3) | 93.36% | 0.9328 | 0.9911 |
 
 See [historical metrics and limitations](docs/EXPERIMENTS.md) and [aggregate data](docs/historical_metrics.csv). Results may not generalize to new patients or clinical settings. The original local manifest does not contain patient identifiers; exact path or file deduplication cannot prove patient-level independence. Do not use these test scores to choose a model or tune hyperparameters.
 
@@ -56,7 +54,6 @@ flowchart LR
 | `efficientformer` | EfficientFormer-L1 |
 | `caformer` | CAFormer-S18 |
 | `convnext` | ConvNeXt-Tiny |
-| `convnext_cbam` | ConvNeXt-Tiny + CBAM (separate experiment script) |
 
 ## Quick start
 
@@ -121,14 +118,11 @@ python -m scripts.summarize
 
 Run this only after choosing the experiment using validation metrics. Training saves `best.pth` and `last.pth` under `checkpoints/<run>/`, while aggregate metrics and predictions are local under `outputs/<run>/`. Train and evaluate with the same configuration and split. Use a unique run name for each new experiment.
 
-### 5. CBAM and Grad-CAM
+### 5. ConvNeXt Grad-CAM
 
 ```bash
 # Train the required validation-selected ConvNeXt Experiment 2 first.
 python -m scripts.train_one --model convnext --config configs/convnext_exp2.yaml
-python -m scripts.train_convnext_cbam --config configs/convnext_cbam_exp4.yaml
-# Final held-out test only after model selection:
-python -m scripts.train_convnext_cbam --config configs/convnext_cbam_exp4.yaml --evaluate-only
 # Visualize the Experiment 2 checkpoint on a locally authorized image:
 python -m scripts.generate_gradcam --config configs/convnext_exp2.yaml --image path/to/image.jpg
 ```
@@ -173,5 +167,5 @@ See [CITATION.cff](CITATION.cff) or use GitHub's **Cite this repository** option
 - [Eye Diseases Classification dataset](https://www.kaggle.com/datasets/gunavenkatdoddi/eye-diseases-classification)
 - [PyTorch](https://pytorch.org/) and [timm](https://github.com/huggingface/pytorch-image-models)
 - [Vision Transformer](https://arxiv.org/abs/2010.11929), [MobileViT](https://arxiv.org/abs/2110.02178), [ConvNeXt](https://arxiv.org/abs/2201.03545)
-- [CBAM](https://arxiv.org/abs/1807.06521) and [Grad-CAM](https://arxiv.org/abs/1610.02391)
+- [Grad-CAM](https://arxiv.org/abs/1610.02391)
 - [Ultralytics](https://github.com/ultralytics/ultralytics) for the optional external baseline

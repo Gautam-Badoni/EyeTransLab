@@ -12,7 +12,7 @@ The original local split manifest contained 4,215 rows, without repeated paths o
 | Normal | 752 | 161 | 161 |
 | Total | 2,950 | 632 | 633 |
 
-Identical `convnext` and `convnext2` metric records are listed once. CBAM uses a separate historical metric schema; accuracy and macro one-vs-rest AUC fields were normalized without altering values. Configuration-to-run mapping, exact checkpoints, data provenance, multi-seed variance and patient-disjointness have not been independently verified. No YOLO test accuracy is claimed because a comparable verified summary was not supplied.
+Identical `convnext` and `convnext2` metric records are listed once. Configuration-to-run mapping, exact checkpoints, data provenance, multi-seed variance and patient-disjointness have not been independently verified. No YOLO test accuracy is claimed because a comparable verified summary was not supplied.
 
 ## Recommended future evaluation
 
